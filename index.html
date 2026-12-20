@@ -1,0 +1,418 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mechanic Arif | Official Website</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--cyan:#42f5dc;--glass:rgba(255,255,255,.09)}
+body{
+font-family:Arial,sans-serif;color:white;min-height:100vh;
+background:linear-gradient(135deg,#071426,#063c53,#075b57);
+overflow-x:hidden
+}
+body:before,body:after{
+content:"";position:fixed;width:350px;height:350px;
+border-radius:50%;filter:blur(100px);z-index:-1;
+animation:float 9s infinite alternate
+}
+body:before{background:#00d5ff;top:0;left:-140px}
+body:after{background:#00e7a0;bottom:0;right:-130px}
+@keyframes float{to{transform:translate(90px,100px) scale(1.2)}}
+header{
+position:sticky;top:0;z-index:10;padding:15px 5%;
+display:flex;align-items:center;justify-content:space-between;
+background:rgba(3,20,38,.8);backdrop-filter:blur(20px);
+border-bottom:1px solid #ffffff30
+}
+.logo{font-size:22px;font-weight:900;color:var(--cyan)}
+nav{display:flex;gap:18px}
+nav a{color:white;text-decoration:none;font-size:14px}
+nav a:hover{color:var(--cyan)}
+.container{width:min(900px,94%);margin:25px auto}
+.glass{
+background:var(--glass);border:1px solid #ffffff30;
+backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+border-radius:24px;box-shadow:0 15px 40px #0003
+}
+.hero{overflow:hidden;text-align:center;animation:show .8s ease}
+@keyframes show{
+from{opacity:0;transform:translateY(25px)}
+to{opacity:1;transform:translateY(0)}
+}
+.cover{
+height:210px;position:relative;
+background:linear-gradient(120deg,#056d82,#063a5b,#00a98b);
+background-size:cover;background-position:center
+}
+.profile{
+width:125px;height:125px;border-radius:50%;
+border:4px solid var(--cyan);object-fit:cover;
+background:#14374a;box-shadow:0 0 25px #00eac088;
+position:relative;margin-top:-65px
+}
+.hero-info{padding:0 15px 25px}
+.hero h1{font-size:30px;margin:12px 0 8px}
+.hero h1 span{color:var(--cyan)}
+.hero p{color:#d0e9ec;line-height:1.7}
+.btn{
+border:0;border-radius:14px;padding:12px 18px;
+background:linear-gradient(110deg,#00a98b,#008cc7);
+color:white;font-weight:bold;transition:.25s;
+display:inline-block;text-decoration:none
+}
+.btn:hover{transform:translateY(-3px);box-shadow:0 5px 20px #00eac077}
+.secondary{background:#ffffff18;border:1px solid #ffffff30}
+.section{margin-top:22px;padding:22px}
+.section h2{font-size:21px;color:var(--cyan);margin-bottom:18px}
+.about{line-height:1.8;color:#e0f4f4;text-align:center}
+.admin{padding:22px;margin-top:22px;display:none}
+.admin h2{color:var(--cyan);margin-bottom:16px}
+.field{margin:12px 0}
+.field label{display:block;font-size:13px;margin-bottom:7px;color:#c5e8e8}
+.field input,.field textarea{
+width:100%;padding:13px;border:1px solid #ffffff30;
+border-radius:13px;background:#ffffff12;color:white;outline:none
+}
+.field textarea{min-height:110px;resize:vertical}
+.field input::placeholder,.field textarea::placeholder{color:#a8c7cf}
+.field input:focus,.field textarea:focus{border-color:var(--cyan)}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.post{padding:18px;margin:17px 0;animation:show .5s ease}
+.post-head{display:flex;align-items:center;gap:12px;margin-bottom:13px}
+.post-head img{width:42px;height:42px;border-radius:50%;object-fit:cover}
+.post-head small{display:block;color:#b9d5dd;margin-top:4px}
+.post-content{line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+.post-media{
+width:100%;max-height:550px;object-fit:contain;
+margin-top:14px;border-radius:16px;background:#061a2a
+}
+.post-actions{display:flex;gap:9px;margin-top:14px;flex-wrap:wrap}
+.post-actions button{font-size:12px;padding:9px 13px}
+.empty{text-align:center;padding:35px;color:#c0d9df}
+#loginBox{padding:23px;margin-top:20px;display:none}
+#loginBox h2{color:var(--cyan);margin-bottom:15px}
+#status{font-size:13px;color:#a9f8df;margin-top:12px;min-height:20px}
+footer{text-align:center;padding:30px;color:#bad6df;font-size:13px}
+@media(max-width:600px){
+header{padding:13px 4%;flex-direction:column;gap:12px}
+nav{gap:15px}
+.cover{height:165px}
+.hero h1{font-size:25px}
+.section{padding:17px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">🇧🇩 MECHANIC ARIF</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#posts">Posts</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<main class="container">
+
+<div class="hero glass" id="home">
+<div class="cover" id="cover"></div>
+<img class="profile" id="profile"
+src="https://placehold.co/300x300/063b50/ffffff?text=ARIF"
+alt="Profile">
+<div class="hero-info">
+<div>🇧🇩</div>
+<h1 id="displayName">Mechanic Arif</h1>
+<p id="displayBio">Heavy Equipment & Truck Mechanic</p>
+<p>📍 Saudi Arabia</p>
+<div class="actions" style="justify-content:center;margin-top:15px">
+<a class="btn" href="https://wa.me/966597914647">WhatsApp</a>
+<a class="btn secondary" href="mailto:contractmechanicbd@gmail.com">Email Me</a>
+</div>
+</div>
+</div>
+
+<section class="section glass" id="about">
+<h2>About Me</h2>
+<p class="about" id="aboutText">
+Welcome to my official website. I am Ariful Islam,
+a Heavy Equipment and Truck Mechanic based in Saudi Arabia.
+Follow my mechanical work, experience and updates.
+</p>
+</section>
+
+<div class="glass" id="loginBox">
+<h2>Admin Login</h2>
+<div class="field">
+<label>Email</label>
+<input id="email" type="email" placeholder="Admin email">
+</div>
+<div class="field">
+<label>Password</label>
+<input id="password" type="password" placeholder="Password">
+</div>
+<button class="btn" id="loginBtn">Login</button>
+<p id="status"></p>
+</div>
+
+<div class="admin glass" id="adminPanel">
+<h2>⚙️ Admin Dashboard</h2>
+<p style="color:#b9d5dd;font-size:13px">Manage your website.</p>
+
+<h3>Profile Settings</h3>
+<div class="field">
+<label>Website Name</label>
+<input id="nameInput" placeholder="Mechanic Arif">
+</div>
+<div class="field">
+<label>Short Bio</label>
+<input id="bioInput" placeholder="Heavy Equipment & Truck Mechanic">
+</div>
+<div class="field">
+<label>About Me</label>
+<textarea id="aboutInput" placeholder="Write about yourself"></textarea>
+</div>
+<div class="field">
+<label>Change Profile Photo</label>
+<input type="file" id="profileFile" accept="image/*">
+</div>
+<div class="field">
+<label>Change Cover Photo</label>
+<input type="file" id="coverFile" accept="image/*">
+</div>
+<button class="btn" id="saveProfile">Save Profile</button>
+
+<hr style="border-color:#ffffff30;margin:22px 0">
+
+<h3>Create New Post</h3>
+<div class="field">
+<label>Write Something</label>
+<textarea id="postText" placeholder="What's happening?"></textarea>
+</div>
+<div class="field">
+<label>Upload Photo or Video</label>
+<input type="file" id="mediaFile" accept="image/*,video/*">
+</div>
+<button class="btn" id="publishBtn">Publish Post</button>
+<button class="btn secondary" id="logoutBtn">Logout</button>
+<p id="status"></p>
+</div>
+
+<section class="section glass" id="posts">
+<h2>Latest Posts</h2>
+<div id="feed"><div class="empty">Loading posts...</div></div>
+</section>
+
+<section class="section glass" id="contact">
+<h2>Contact Me</h2>
+<p style="line-height:2">
+📍 Saudi Arabia<br>
+📧 contractmechanicbd@gmail.com<br>
+📱 +966 597914647
+</p>
+<a class="btn" href="https://wa.me/966597914647">Chat on WhatsApp</a>
+</section>
+</main>
+
+<footer>© 2026 Mechanic Arif | All Rights Reserved 🇧🇩</footer>
+
+<script>
+const SUPABASE_URL="https://hzozzcoqgugsxdozpwzb.supabase.co";
+const SUPABASE_KEY="sb_publishable_K8jDGdT-iu0yG8LJbiUqng_xqlGB5k";
+const ADMIN_EMAIL="contractmechanicbd@gmail.com";
+const BUCKET="an-media";
+
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let currentUser=null;
+const $=id=>document.getElementById(id);
+
+function message(text){$("status").textContent=text}
+
+function escapeHTML(value=""){
+return String(value).replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+})[c]);
+}
+
+function isAdmin(){
+return currentUser&&currentUser.email.toLowerCase()===ADMIN_EMAIL.toLowerCase();
+}
+
+async function uploadFile(file){
+if(!file)return null;
+const path=Date.now()+"-"+crypto.randomUUID()+"-"+file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+const {error}=await db.storage.from(BUCKET).upload(path,file,{cacheControl:"3600"});
+if(error)throw error;
+return db.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
+}
+
+async function loadSettings(){
+const {data,error}=await db.from("site_settings").select("*");
+if(error){console.error(error);return}
+const s={};
+(data||[]).forEach(x=>s[x.setting_key]=x.setting_value);
+if(s.name){$("displayName").textContent=s.name;$("nameInput").value=s.name}
+if(s.bio){$("displayBio").textContent=s.bio;$("bioInput").value=s.bio}
+if(s.about){$("aboutText").textContent=s.about;$("aboutInput").value=s.about}
+if(s.profile)$("profile").src=s.profile;
+if(s.cover)$("cover").style.backgroundImage=`url("${s.cover}")`;
+}
+
+async function saveSetting(key,value){
+const {error}=await db.from("site_settings").upsert(
+{setting_key:key,setting_value:value},{onConflict:"setting_key"});
+if(error)throw error;
+}
+
+async function saveProfile(){
+try{
+message("Saving profile...");
+await saveSetting("name",$("nameInput").value.trim());
+await saveSetting("bio",$("bioInput").value.trim());
+await saveSetting("about",$("aboutInput").value.trim());
+
+const pf=$("profileFile").files[0];
+const cf=$("coverFile").files[0];
+if(pf)await saveSetting("profile",await uploadFile(pf));
+if(cf)await saveSetting("cover",await uploadFile(cf));
+
+await loadSettings();
+$("profileFile").value="";
+$("coverFile").value="";
+message("Profile saved successfully!");
+}catch(e){message("Error: "+e.message)}
+}
+
+async function publishPost(){
+if(!isAdmin())return;
+try{
+$("publishBtn").disabled=true;
+message("Publishing...");
+const content=$("postText").value.trim();
+const file=$("mediaFile").files[0];
+if(!content&&!file)throw new Error("Write something or select a photo/video.");
+
+let mediaUrl=null,mediaType=null;
+if(file){
+mediaUrl=await uploadFile(file);
+mediaType=file.type.startsWith("video/")?"video":"image";
+}
+const {error}=await db.from("posts").insert({
+user_id:currentUser.id,content,media_url:mediaUrl,media_type:mediaType
+});
+if(error)throw error;
+$("postText").value="";
+$("mediaFile").value="";
+message("Post published successfully!");
+await loadPosts();
+}catch(e){message("Error: "+e.message)}
+finally{$("publishBtn").disabled=false}
+}
+
+async function loadPosts(){
+const feed=$("feed");
+const {data,error}=await db.from("posts").select("*").order("created_at",{ascending:false});
+if(error){feed.innerHTML='<div class="empty">Could not load posts. Check database setup.</div>';return}
+if(!data||!data.length){
+feed.innerHTML='<div class="empty">No posts yet.</div>';return;
+}
+feed.innerHTML=data.map(post=>{
+const media=post.media_url?
+post.media_type==="video"?
+`<video class="post-media" src="${escapeHTML(post.media_url)}" controls playsinline></video>`:
+`<img class="post-media" src="${escapeHTML(post.media_url)}" alt="Post photo">`:"";
+const controls=isAdmin()?`
+<div class="post-actions">
+<button class="btn secondary" onclick="editPost(${Number(post.id)})">Edit</button>
+<button class="btn secondary" onclick="deletePost(${Number(post.id)})">Delete</button>
+</div>`:"";
+return `<article class="post glass">
+<div class="post-head">
+<img src="${escapeHTML($("profile").src)}" alt="">
+<div><strong>${escapeHTML($("displayName").textContent)}</strong>
+<small>${new Date(post.created_at).toLocaleString()}</small></div>
+</div>
+<div class="post-content">${escapeHTML(post.content||"")}</div>
+${media}${controls}</article>`;
+}).join("");
+}
+
+async function editPost(id){
+if(!isAdmin())return;
+const {data,error}=await db.from("posts").select("content").eq("id",id).single();
+if(error){alert(error.message);return}
+const content=prompt("Edit your post:",data.content||"");
+if(content===null)return;
+const {error:e}=await db.from("posts").update({content}).eq("id",id);
+if(e){alert(e.message);return}
+await loadPosts();
+}
+
+async function deletePost(id){
+if(!isAdmin()||!confirm("Delete this post?"))return;
+const {error}=await db.from("posts").delete().eq("id",id);
+if(error){alert(error.message);return}
+await loadPosts();
+}
+
+async function updateAuth(){
+const {data}=await db.auth.getSession();
+currentUser=data.session?.user||null;
+$("adminPanel").style.display=isAdmin()?"block":"none";
+$("loginBox").style.display=isAdmin()?"none":"block";
+if(currentUser&&!isAdmin()){
+await db.auth.signOut();
+currentUser=null;
+message("Unauthorized account.");
+}
+}
+
+async function login(){
+try{
+message("Logging in...");
+const email=$("email").value.trim();
+if(email.toLowerCase()!==ADMIN_EMAIL.toLowerCase())throw new Error("Admin account only.");
+const {data,error}=await db.auth.signInWithPassword({
+email,password:$("password").value
+});
+if(error)throw error;
+currentUser=data.user;
+await updateAuth();
+await loadPosts();
+message("Welcome Admin!");
+}catch(e){message("Login error: "+e.message)}
+}
+
+async function logout(){
+await db.auth.signOut();
+currentUser=null;
+await updateAuth();
+await loadPosts();
+}
+
+$("loginBtn").addEventListener("click",login);
+$("logoutBtn").addEventListener("click",logout);
+$("publishBtn").addEventListener("click",publishPost);
+$("saveProfile").addEventListener("click",saveProfile);
+
+async function start(){
+await loadSettings();
+await updateAuth();
+await loadPosts();
+db.auth.onAuthStateChange((_event,session)=>{
+currentUser=session?.user||null;
+setTimeout(async()=>{
+await updateAuth();
+await loadPosts();
+},0);
+});
+}
+start();
+</script>
+</body>
+</html>
